@@ -1,0 +1,19 @@
+name: pipeline for code
+on: 
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
+    secrets: inherit
+  tryvy:
+    uses: ./.github/workflows/trivy.yml
+    secrets: inherit
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit

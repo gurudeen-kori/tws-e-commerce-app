@@ -1,11 +1,8 @@
 name: pipeline for code
 on: 
-  push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
+
+  workflow_call:
+    
   workflow_dispatch:
 jobs:
   code-quality:
