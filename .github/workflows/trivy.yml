@@ -29,5 +29,5 @@ jobs:
          scan-ref: .
          severity: CRITICAL
          ignore-unfixed: true
-         trivyignore: .trivyignore
+         trivyignores: .trivyignore
          exit-code: 1   

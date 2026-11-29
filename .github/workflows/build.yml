@@ -39,6 +39,7 @@ jobs:
           format: table
           severity: CRITICAL
           ignore-unfixed: true
+          trivyignores: .trivyignore
           exit-code: 1
 
       # Runs only if the scan passed
@@ -81,6 +82,7 @@ jobs:
           format: table
           severity: CRITICAL
           ignore-unfixed: true
+          trivyignores: .trivyignore
           exit-code: 1
 
       - name: Log in to DockerHub
