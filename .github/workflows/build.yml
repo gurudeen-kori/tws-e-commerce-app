@@ -23,7 +23,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
         with:
-          context: ./scripts
+          context: .
           file: ./scripts/Dockerfile.migration
           push: true
           tags: gurudeenkori/easyshop-migration:1 
