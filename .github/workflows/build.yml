@@ -22,8 +22,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
         with:
-          context: 
-            file: scripts/Dockerfile.migration
+          context: ./scripts
+          file: ./scripts/Dockerfile.migration
           push: true
           tags: trainwithshubham/easyshop-migration:1 
   build-frontend-image:
@@ -40,7 +40,7 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v4
         with:
-          context: 
-            file: Dockerfile
+          context: .
+          file: ./Dockerfile
           push: true
           tags: trainwithshubham/easyshop-frontend:${{ github.sha }}
