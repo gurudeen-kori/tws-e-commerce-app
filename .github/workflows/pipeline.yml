@@ -12,8 +12,10 @@ jobs:
     uses: ./.github/workflows/code-quality.yml
     secrets: inherit
   tryvy:
+    needs: code-quality
     uses: ./.github/workflows/trivy.yml
     secrets: inherit
   build:
+    needs: tryvy
     uses: ./.github/workflows/build.yml
     secrets: inherit

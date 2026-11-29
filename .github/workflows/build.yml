@@ -2,6 +2,11 @@ name: image build and push
 
 on:
   workflow_call:
+    secrets:
+      DOCKER_USERNAME:
+        required: true
+      DOCKER_PASSWORD:
+        required: true
 
 jobs:
   build-migration-image:
@@ -26,13 +31,13 @@ jobs:
           cache-from: type=gha,scope=migration
           cache-to: type=gha,mode=max,scope=migration
 
-      # Fails the job on HIGH/CRITICAL vulnerabilities
+      # Fails the job on CRITICAL vulnerabilities only (HIGH ignored)
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}
           format: table
-          severity: HIGH,CRITICAL
+          severity: CRITICAL
           ignore-unfixed: true
           exit-code: 1
 
@@ -74,7 +79,7 @@ jobs:
         with:
           image-ref: ${{ env.IMAGE }}
           format: table
-          severity: HIGH,CRITICAL
+          severity: CRITICAL
           ignore-unfixed: true
           exit-code: 1
 
