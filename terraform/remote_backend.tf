@@ -1,6 +1,6 @@
 # Terraform remote backend configuration for AWS S3 and DynamoDB
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "${var.name}-terraform-state"
+  bucket = "${var.region}-${var.name}-terraform-state"
 }
 # Enable versioning for the S3 bucket to maintain state history
 resource "aws_s3_bucket_versioning" "terraform_state" {
@@ -21,4 +21,9 @@ resource "aws_s3_bucket_public_access_block" "public_access" {
 resource "aws_dynamodb_table" "terraform_locks" {
   name         = "${var.name}-terraform-locks"
   billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "LockID"
+  attribute {
+    name = "LockID"
+    type = "S"
+  } 
 }

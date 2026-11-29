@@ -12,7 +12,7 @@ jobs:
   build-migration-image:
     runs-on: ubuntu-latest
     env:
-      IMAGE: gurudeenkori/easyshop-migration:1
+      IMAGE: gurudeenkori/easyshop-migration:latest
     steps:
       - uses: actions/checkout@v4
 
@@ -57,7 +57,8 @@ jobs:
   build-frontend-image:
     runs-on: ubuntu-latest
     env:
-      IMAGE: gurudeenkori/easyshop-frontend:${{ github.sha }}
+      IMAGE: gurudeenkori/easyshop-frontend:latest
+      IMAGE_LATEST: gurudeenkori/easyshop-frontend:${{ github.sha }}
     steps:
       - uses: actions/checkout@v4
 
