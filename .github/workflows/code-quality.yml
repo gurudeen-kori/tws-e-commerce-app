@@ -1,8 +1,8 @@
-name: pipeline for code
+name: pipeline for code #for code quality
 on: 
 
   workflow_call:
-    
+
   workflow_dispatch:
 jobs:
   code-quality:
