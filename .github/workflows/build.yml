@@ -2,10 +2,10 @@ name: image build and push
 on:
   push:
     branches:
-      - main/prod
+      - master
   pull_request:
     branches:
-      - main/prod
+      - master
   workflow_dispatch:
 jobs:
   build-migration-image:
