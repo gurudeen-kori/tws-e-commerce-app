@@ -5,7 +5,13 @@ locals {
   public_subnet_cidr  = ["10.0.1.0/24", "10.0.2.0/24"]
   private_subnet_cidr = ["10.0.3.0/24", "10.0.4.0/24"]
   availability_zones  = ["${local.region}a", "${local.region}b"]
+  tags = {
+    Project     = "easyshop"
+    ManagedBy   = "terraform"
+    Environment = "production"
+  }
 }
+
 resource "aws_vpc" "EKS_VPC" {
   cidr_block           = local.vpc_cidr
   enable_dns_support   = true

@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tws-e-commerce-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gurudeen-kori/tws-e-commerce-app.git
+    targetRevision: master        # your branch is master
+    path: kubernetes              # folder with your manifests/chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: tws-e-commerce
+  syncPolicy:
+    automated:
+      prune: true        # delete resources removed from Git
+      selfHeal: true     # revert manual changes in the cluster
+    syncOptions:
+      - CreateNamespace=true

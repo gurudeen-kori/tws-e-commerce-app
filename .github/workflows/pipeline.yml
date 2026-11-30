@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - master
+    # paths:
+      # - 'Dockerfile'
+      # - 'kubernetes/**'
+      # - '.github/workflows/**'
+      # - 'src/**'
   pull_request:
     branches:
       - master

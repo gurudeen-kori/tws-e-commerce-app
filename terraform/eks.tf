@@ -17,7 +17,13 @@ module "eks" {
       most_recent = true
     }
     vpc-cni = {
-      most_recent = true
+      most_recent    = true
+      before_compute = true
+    }
+    # eks pod identity mapping ke liye zaroori
+    eks-pod-identity-agent = {
+      most_recent    = true
+      before_compute = true
     }
     # Persistent Volumes (Databases/Stateful apps) ke liye zaroori
     aws-ebs-csi-driver = {
@@ -25,9 +31,10 @@ module "eks" {
       service_account_role_arn = module.ebs_csi_irsa.iam_role_arn
     }
   }
-
+  # networking configuration
   vpc_id     = aws_vpc.EKS_VPC.id
   subnet_ids = aws_subnet.private_subnet[*].id
+
 
   eks_managed_node_groups = {
     app_nodes = {
@@ -42,6 +49,7 @@ module "eks" {
     Environment = "dev"
     Project     = "tws-ecommerce"
   }
+
 }
 
 # 2. IAM Role (IRSA) for EBS CSI Driver Add-on
@@ -58,4 +66,5 @@ module "ebs_csi_irsa" {
       namespace_service_accounts = ["kube-system:ebs-csi-controller-sa"]
     }
   }
+  tags = local.tags
 }
