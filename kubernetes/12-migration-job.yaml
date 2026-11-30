@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
       - name: migration
-        image: gurudeenkori/easyshop-migration:${{ github.sha }}
+        image: gurudeenkori/easyshop-migration:bd209e2a8d6c31d81fc0123d636a07d5bb04e584
         imagePullPolicy: Always
         env:
         - name: MONGODB_URI
