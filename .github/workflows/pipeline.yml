@@ -12,6 +12,8 @@ on:
     branches:
       - master
   workflow_dispatch:
+permissions:
+  contents: write 
 jobs:
   code-quality:
     uses: ./.github/workflows/code-quality.yml
@@ -21,6 +23,8 @@ jobs:
     uses: ./.github/workflows/trivy.yml
     secrets: inherit
   build:
+
     needs: tryvy
     uses: ./.github/workflows/build.yml
     secrets: inherit
+    
