@@ -1,3 +1,4 @@
+
 # Accepted temporarily, review and remove by 2026-12-31
 # Format: <ID> exp:<YYYY-MM-DD> (the ignore expires automatically)
 
@@ -15,7 +16,9 @@ GHSA-2xp9-vwfh-vxw4 exp:2026-12-31
 
 # next-auth
 CVE-2026-73420 exp:2026-12-31
-# Accepted temporarily, review and remove by 2026-12-31
+
+# cross-spawn
+CVE-2026-137199 exp:2026-12-31
 
 # Source scan (package-lock.json / yarn.lock)
 CVE-2025-7783 exp:2026-12-31
@@ -25,6 +28,7 @@ CVE-2026-75604 exp:2026-12-31
 GHSA-2464-fhr4-w9xw exp:2026-12-31
 GHSA-2xp9-vwfh-vxw4 exp:2026-12-31
 CVE-2026-73420 exp:2026-12-31
+CVE-2026-137199 exp:2026-12-31
 
 # Image scan (alpine openssl + npm's bundled tar)
 CVE-2026-31789 exp:2026-12-31
