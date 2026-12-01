@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: easyshop
-          image: gurudeenkori/easyshop-frontend:7909e59e5fc7f854e88579ed037e3e0fc5dc3a96
+          image: gurudeenkori/easyshop-frontend:90b03bfb0105246785e674472a9008f10d4ce814
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
